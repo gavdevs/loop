@@ -1,0 +1,17 @@
+schema: spec-driven
+context: |
+  Loop is an AGPL-3.0 WHOOP companion for the Light Phone III, primary WHOOP 5.0 and secondary WHOOP 4.0.
+  Source: gavdevs/loop. Single SDK: gavdevs/light-sdk, composite checkout at an exact SHA.
+  Only :tool applies com.thelightphone.light-sdk; it contains UI/ViewModels and narrow domain contracts, no framework Bluetooth/service/receiver calls. Pure protocol/metrics stay Android-free. Framework ownership belongs in :sdk:client extensions, not a shadow manifest or :tool hack.
+  Distribution is sideload-only until the official SDK accepts all required capabilities and its builder accepts this repo. Community listing does not mean official submission.
+  Safety: commit history rows and cursor before successful ACK, set clock before retrieving, lifecycle teardown on failure, dangerous opcodes prohibited, no metrics without actual inputs. Report gen5 signed-token lockout explicitly.
+  UI is Light-styled, monochrome, 44dp+ controls and wheel accessible. All health values have units, timestamps, availability and confidence.
+  A card implements one committed openspec/changes delta and requests review; only owner decides release/merge. Device tasks remain unchecked until they have real logs and owner verification.
+rules:
+  proposal:
+    - Include explicit out of scope, SDK/ref compatibility, risk and acceptance evidence.
+    - Name every repository touched. Pin protocol/analytics source commits before porting.
+  tasks:
+    - Separate unit-testable work from human device acceptance; never imply the second from unit tests.
+    - Do not edit proposal, design or spec files in an approved revision except the owner's explicit spec change. Card workers only check own tasks and report evidence.
+    - Validate with openspec validate --all --strict, module tests, :tool:assembleDebug and a release when lifecycle code changes.
